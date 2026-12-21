@@ -1,0 +1,54 @@
+// 5회차 · DB 설계도
+// User / Line → Equipment / Line → Alarm
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  OPERATOR
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String // bcrypt로 암호화된 값만 저장
+  role     Role   @default(OPERATOR)
+}
+
+model Line {
+  id        Int         @id
+  name      String      @unique
+  equipment Equipment[]
+  alarms    Alarm[]
+}
+
+model Equipment {
+  id        Int      @id @default(autoincrement())
+  name      String
+  type      String
+  createdAt DateTime @default(now())
+  lineId    Int
+  line      Line     @relation(fields: [lineId], references: [id])
+
+  @@unique([lineId, name]) // 같은 라인에 같은 이름의 설비는 하나만
+}
+
+model Alarm {
+  id        Int      @id @default(autoincrement())
+  type      String
+  value     Float
+  createdAt DateTime // 알람이 발생한 시각 (소켓 메시지의 ts)
+  lineId    Int
+  line      Line     @relation(fields: [lineId], references: [id])
+
+  // 여러 사람이 동시에 대시보드를 켜 두어도 같은 알람은 한 번만 저장된다
+  @@unique([lineId, type, createdAt])
+  @@index([createdAt])
+}
