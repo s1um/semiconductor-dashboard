@@ -94,10 +94,10 @@ npm run dev
 
 | 역할 | 맡는 곳 | 담당 |
 |---|---|---|
-| 화면과 차트 | `src/components/`, `globals.css` | |
-| 서버와 DB | `src/app/actions/`, `src/app/api/`, `src/lib/`, `prisma/` | |
-| 실시간 데이터 | `data-server/`, `src/hooks/`, `src/lib/mock.ts` | |
-| 배포와 문서 | Vercel, Railway 또는 Render, `README.md` | |
+| 화면과 차트 | `src/components/`, `globals.css` | 심재윤 |
+| 서버와 DB | `src/app/actions/`, `src/app/api/`, `src/lib/`, `prisma/` | 김민석 |
+| 실시간 데이터 | `data-server/`, `src/hooks/`, `src/lib/mock.ts` | 김희수 |
+| 배포와 문서 | Vercel, Railway 또는 Render, `README.md` | 김민주 |
 
 **고치기 전에 팀에 먼저 알릴 파일**: `src/lib/types.ts`, `src/lib/constants.ts`, `prisma/schema.prisma`, `package.json`. 다른 사람의 작업에 바로 영향을 줍니다.
 
