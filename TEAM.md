@@ -90,14 +90,16 @@ npm run dev
 
 ## 5. 역할 분담 (초안)
 
-같은 파일을 동시에 고치지 않도록 폴더를 기준으로 나눈 안입니다. 팀 회의에서 정하고 이름을 채워 주세요.
+한 사람이 공정 하나와 공통 업무 하나를 함께 맡습니다. 공정과 공통 업무는 [사전조사 가이드](<반도체 공정 운영 대시보드 사전조사 가이드.md>)의 4명 기준 분배안을 따르고, 주로 고칠 곳은 처음에 정한 코드 담당을 이어받았습니다. 맡을 공정은 팀 회의에서 확정해 주세요.
 
-| 역할 | 맡는 곳 | 담당 |
-|---|---|---|
-| 화면과 차트 | `src/components/`, `globals.css` | 심재윤 |
-| 서버와 DB | `src/app/actions/`, `src/app/api/`, `src/lib/`, `prisma/` | 김민석 |
-| 실시간 데이터 | `data-server/`, `src/hooks/`, `src/lib/mock.ts` | 김희수 |
-| 배포와 문서 | Vercel, Railway 또는 Render, `README.md` | 김민주 |
+| 담당 | 이름 | 공정 | 공통 업무 | 주로 고칠 곳 |
+|---|---|---|---|---|
+| A | 심재윤 | 포토 | 화면 구성과 디자인 규칙 | `src/components/`, `src/app/globals.css` |
+| B | 김희수 | 식각 | 데이터 형식과 가상 데이터 생성 | `data-server/`, `src/hooks/`, `src/lib/types.ts`, `src/lib/mock.ts` |
+| C | 김민석 | 증착 (산화 포함) | 지표 계산식과 경보 규칙, 서버와 DB | `src/app/actions/`, `src/app/api/`, `prisma/`, `src/lib/`의 나머지 파일 |
+| D | 김민주 | EDS·수율 | 통합, 테스트, 발표 자료 | `README.md`, 배포(Vercel, Railway 또는 Render), Pull Request 확인 |
+
+조사는 각자 맡은 공정을 하고, 코드는 공통 업무를 기준으로 나눕니다. 경보를 판정하는 코드는 B가 맡은 `data-server/simulator.js`와 `src/lib/mock.ts`에 있으므로, 경보 규칙을 바꿀 때는 B와 C가 함께 작업합니다.
 
 **고치기 전에 팀에 먼저 알릴 파일**: `src/lib/types.ts`, `src/lib/constants.ts`, `prisma/schema.prisma`, `package.json`. 다른 사람의 작업에 바로 영향을 줍니다.
 
