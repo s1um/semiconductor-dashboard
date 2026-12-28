@@ -8,6 +8,13 @@ import type { Session } from "@/lib/jwt";
 import { useLineStore } from "@/store/useLineStore";
 import { useLiveMetrics } from "./MetricsProvider";
 
+const PROCESS_LINKS = [
+  { href: "/dashboard/processes/photo", label: "3. 포토" },
+  { href: "/dashboard/processes/etch", label: "4. 식각" },
+  { href: "/dashboard/processes/dep", label: "5. 증착" },
+  { href: "/dashboard/processes/eds", label: "7. EDS·수율" },
+] as const;
+
 export function Sidebar({ session }: { session: Session }) {
   const pathname = usePathname();
   const selectLine = useLineStore((s) => s.selectLine);
@@ -36,6 +43,12 @@ export function Sidebar({ session }: { session: Session }) {
             </Link>
           );
         })}
+        <p className="hidden px-3 pt-3 text-xs font-medium text-muted lg:block">공정별</p>
+        {PROCESS_LINKS.map((item) => (
+          <Link key={item.href} href={item.href} className={linkClass(item.href)}>
+            {item.label}
+          </Link>
+        ))}
         {session.role === "ADMIN" && (
           <Link href="/dashboard/equipment" className={linkClass("/dashboard/equipment")}>
             설비 관리

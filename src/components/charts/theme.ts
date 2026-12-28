@@ -8,6 +8,8 @@ export const C = {
   brand: "#2ec4a9",
   bar: "#338ced",
   warn: "#ffa42e",
+  danger: "#ff8080",
+  chipEmpty: "#1f3150",
 };
 
 export const FONT = "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif";
