@@ -65,7 +65,9 @@
 - **상태 색 토큰 (`globals.css` 재사용):**
   - `NORMAL` → `brand` (`#2ec4a9`)
   - `WARNING` → `warn` (`#ffa42e`)
-  - `CRITICAL` → `danger` (`#ff8080`) *(`theme.ts`에도 추가 예정)*
+  - `CRITICAL` → `danger` (`#ff8080`) *(`theme.ts` 반영 완료)*
+  - **웨이퍼 맵 칩 색·크기 (PR #6 / D 문서 확인):** 정상 `die` (`#4a6590`) · 불량 `danger` (`#ff8080`), 크기 `aspect-square`, `EChart.tsx`에 `HeatmapChart`·`VisualMapComponent` 등록 완료
+  - **EDS 패턴 연결 (D 문서 확인):** 포토 감광액 회전 속도(`spin_speed`) 이상 → `Donut` / `Center` 점검 후보 OK
 - **공통 규칙:** 색은 `globals.css` 토큰명만, 차트는 `EChart.tsx` 공용 틀만, 수치는 **문헌값/가정값** 표기 유지
 
 ## 완료 체크

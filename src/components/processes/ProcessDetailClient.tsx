@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ParameterTrendChart } from "../charts/ParameterTrendChart";
-import { WaferMapChart } from "../charts/WaferMapChart";
 import { KpiCard } from "../KpiCard";
 import { Panel } from "../Panel";
 import type { MetricStatus, ProcessPageData } from "./processSamples";
@@ -151,13 +150,21 @@ export function ProcessDetailClient({ data }: { data: ProcessPageData }) {
         </Panel>
 
         {data.waferMap && (
-          <Panel title="웨이퍼 맵 (WM-811K 규격)" note={`${data.waferMap.lotId} · ${data.waferMap.waferId}`}>
-            <WaferMapChart
-              map={data.waferMap.grid}
-              lotId={data.waferMap.lotId}
-              waferId={data.waferMap.waferId}
-              patternLabel={data.waferMap.patternLabel}
-            />
+          <Panel title="웨이퍼 맵 (PR #6 연동 대기)" note={`${data.waferMap.lotId} · ${data.waferMap.waferId}`}>
+            <div className="mt-3 flex aspect-square w-full max-w-[320px] flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-line bg-panel-2 p-5 text-center mx-auto">
+              <p className="text-sm font-semibold text-ink">{data.waferMap.patternLabel}</p>
+              <p className="text-xs text-muted">
+                PR #6 (WaferMap.tsx · HeatmapChart) 머지 후 이 영역에 연결해요.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-muted">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-[2px] bg-die" /> 정상 (die)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-[2px] bg-danger" /> 불량 (danger)
+                </span>
+              </div>
+            </div>
           </Panel>
         )}
       </div>

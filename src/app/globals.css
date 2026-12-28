@@ -11,10 +11,7 @@
   --color-brand: #2ec4a9;
   --color-warn: #ffa42e;
   --color-danger: #ff8080;
-  /* EDS 웨이퍼 맵 칩 상태 토큰 (0: 없음, 1: 정상, 2: 불량) */
-  --color-chip-empty: #1f3150;
-  --color-chip-pass: #2ec4a9;
-  --color-chip-fail: #ff8080;
+  --color-die: #4a6590; /* 웨이퍼 맵의 정상 칩 */
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
     "Noto Sans CJK KR", system-ui, sans-serif;
 }

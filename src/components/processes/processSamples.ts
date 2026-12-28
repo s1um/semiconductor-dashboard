@@ -109,25 +109,10 @@ export type ProcessPageData = {
     lotId: string;
     waferId: string;
     patternLabel: string;
-    grid: number[][];
   };
 };
 
 export const PROCESS_SLUGS: readonly ProcessSlug[] = ["photo", "etch", "dep", "eds"];
-
-const EDS_RING_MAP: number[][] = [
-  [0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0],
-  [0, 0, 2, 1, 1, 1, 1, 1, 2, 0, 0],
-  [0, 2, 1, 1, 1, 1, 1, 1, 1, 2, 0],
-  [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
-  [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
-  [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
-  [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
-  [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
-  [0, 2, 1, 1, 1, 1, 1, 1, 1, 2, 0],
-  [0, 0, 2, 1, 1, 1, 1, 1, 2, 0, 0],
-  [0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0],
-];
 
 export const PROCESS_DATA: Record<ProcessSlug, ProcessPageData> = {
   photo: {
@@ -409,7 +394,7 @@ export const PROCESS_DATA: Record<ProcessSlug, ProcessPageData> = {
         kind: "사전 신호",
         normalRange: "90~110℃ / 1,500~3,500 rpm",
         sourceType: "혼합",
-        detail: "ArF 문헌 일반 범위. 주의(LCL/UCL) 기준선은 시연용 가정값",
+        detail: "ArF 문헌 일반 범위. 회전 속도 이상은 EDS Donut/Center 패턴 후보로 점검. 주의(LCL/UCL) 기준선은 시연용 가정값",
       },
       {
         item: "선폭 (cd) · 정렬 오차 (overlay)",
@@ -888,7 +873,6 @@ export const PROCESS_DATA: Record<ProcessSlug, ProcessPageData> = {
       lotId: "L002",
       waferId: "W03",
       patternLabel: "Edge-Ring (예시)",
-      grid: EDS_RING_MAP,
     },
   },
 };
