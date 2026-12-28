@@ -2,12 +2,12 @@
 
 import { useMemo } from "react";
 import type { EChartsOption } from "echarts";
-import type { Die } from "@/lib/wafer";
+import { binName, type Wafer } from "@/lib/wafer";
 import { EChart } from "./EChart";
 import { C, tooltip } from "./theme";
 
 /** 웨이퍼 맵 · 불량이 웨이퍼의 어디에 몰렸나? */
-export function WaferMap({ map, label }: { map: Die[][]; label: string }) {
+export function WaferMap({ map, bins, label }: Pick<Wafer, "map" | "bins"> & { label: string }) {
   const option = useMemo<EChartsOption>(() => {
     const axis = { type: "category" as const, show: false };
     return {
@@ -17,7 +17,7 @@ export function WaferMap({ map, label }: { map: Die[][]; label: string }) {
         ...tooltip,
         formatter: (params) => {
           const [col, row, die] = (params as unknown as { value: number[] }).value;
-          return `${die === 2 ? "✕ 불량" : "정상"}<br/>열 ${col + 1}, 행 ${row + 1}`;
+          return `${die === 2 ? `✕ 불량 · ${binName(bins[row]?.[col])}` : "정상"}<br/>열 ${col + 1}, 행 ${row + 1}`;
         },
       },
       xAxis: { ...axis, data: (map[0] ?? []).map((_, col) => col) },
@@ -40,7 +40,7 @@ export function WaferMap({ map, label }: { map: Die[][]; label: string }) {
         },
       ],
     };
-  }, [map]);
+  }, [map, bins]);
 
   return <EChart option={option} label={label} className="aspect-square" />;
 }

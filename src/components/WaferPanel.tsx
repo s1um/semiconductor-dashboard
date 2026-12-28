@@ -13,7 +13,7 @@ export function WaferPanel({ wafer, note }: { wafer: Wafer; note?: string }) {
     <Panel title={`웨이퍼 맵 ${name}`} note={note}>
       <div className="mt-4 grid items-center gap-6 md:grid-cols-2">
         <div className="mx-auto w-full max-w-md">
-          <WaferMap map={wafer.map} label={`${name} 웨이퍼 맵. 수율 ${yieldText}, 칩 ${total}개 중 불량 ${bad}개`} />
+          <WaferMap map={wafer.map} bins={wafer.bins} label={`${name} 웨이퍼 맵. 수율 ${yieldText}, 칩 ${total}개 중 불량 ${bad}개`} />
           <ul className="mt-3 flex justify-center gap-5 text-xs text-muted">
             <li className="flex items-center gap-2"><span className="size-3 rounded-sm bg-die" />정상</li>
             <li className="flex items-center gap-2"><span className="size-3 rounded-sm bg-danger" />불량</li>
