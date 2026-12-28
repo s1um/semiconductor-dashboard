@@ -11,6 +11,7 @@
   --color-brand: #2ec4a9;
   --color-warn: #ffa42e;
   --color-danger: #ff8080;
+  --color-die: #4a6590; /* 웨이퍼 맵의 정상 칩 */
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
     "Noto Sans CJK KR", system-ui, sans-serif;
 }
