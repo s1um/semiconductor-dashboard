@@ -33,7 +33,7 @@
 
 ### 원칙
 - **기존 화면 안 깨지게 확장**: 현재 `src/lib/types.ts`의 `Metrics` / `LineMetric` / `AlarmEvent` 모양을 유지하면서, 가이드의 공통 열(`process`, `step_no`, `equipment_id`, `parameter`, `value`, `unit`, `lcl`, `ucl`, `lsl`, `usl`, `status`)을 단계적으로 추가한다.
-- **우선순위 준수**: ① 어느 공정·설비가 이상한가 → ② 어떤 변수가 기준을 벗어났나 *(③ `lotId`/`waferId` 연결은 1·2 완료 후 확장)*.
+- **우선순위 준수**: ① 어느 공정·설비가 이상한가 → ② 어떤 변수가 기준을 벗어났나 *(③ 수율과 연결하는 화면은 1·2 완료 후 확장하되, 연결에 쓰는 `lotId`/`waferId`는 처음부터 모든 측정값에 넣는다)*.
 
 ### 제안 타입 구조 (`src/lib/types.ts` 협의안)
 
@@ -44,8 +44,8 @@ export type MetricStatus = "NORMAL" | "WARNING" | "CRITICAL"; // 정상 / 주의
 /** 공정별 단일 센서/지표 측정값 (가이드 공통 열 반영) */
 export type ParameterReading = {
   timestamp: number;        // epoch ms
-  lotId?: string;           // 3단계(수율 연결) 확장용
-  waferId?: string;         // 3단계(수율 연결) 확장용
+  lotId: string;            // 필수. 예: "L001"
+  waferId: string;          // 필수. 예: "W05"
   process: ProcessCode;     // PHOTO | ETCH | DEP | EDS
   stepNo: number;           // 공정 반복 단계 번호 (예: 12)
   lineId: number;           // 기존 라인 1~4와 연결
@@ -53,10 +53,10 @@ export type ParameterReading = {
   parameter: string;        // 예: "pressure", "rf_power", "flowcool_pressure"
   value: number;
   unit: string;             // 예: "mTorr", "W", "℃", "%"
-  lcl: number;              // 관리 하한 (가정값/통계값)
-  ucl: number;              // 관리 상한
-  lsl: number;              // 규격 하한
-  usl: number;              // 규격 상한
+  lcl: number | null;       // 관리 하한 (가정값/통계값). 한계가 없으면 null
+  ucl: number | null;       // 관리 상한
+  lsl: number | null;       // 규격 하한
+  usl: number | null;       // 규격 상한
   status: MetricStatus;
 };
 
@@ -76,6 +76,8 @@ export type AlarmEventV2 = {
 };
 ```
 
+> **한쪽 한계만 있는 지표**: 없는 한계는 생략하지 않고 `null`로 보내며, 등급을 판정할 때 건너뛴다. 예: 수율은 `ucl`·`usl`이 `null`, 불균일도와 접촉 저항은 `lcl`·`lsl`이 `null`.
+
 > 기존 `LineMetric`, `Metrics`, `AlarmEvent`는 1차 마이그레이션 완료 전까지 **그대로 유지**하거나 optional 필드로 추가해 `DashboardClient`·`LineDetailClient`·차트가 깨지지 않게 한다.
 
 ---
@@ -83,7 +85,7 @@ export type AlarmEventV2 = {
 ## 3. 팀원에게 먼저 맞춰볼 것 (구현 전 체크)
 
 1. **A (심재윤 · 포토 / 화면)**:
-   - 기존 `/dashboard` 위에 공정별 필터(`PHOTO / ETCH / DEP / EDS`)를 둘지, `/dashboard/process/[code]` 같은 페이지를 새로 만들지?
+   - 화면 구조: 공정별 페이지 `/dashboard/processes/[code]`(`photo`, `etch`, `dep`, `eds`)로 만든다. `code`는 `ProcessCode`를 소문자로 쓴 값이다.
    - `WARNING`(주의) vs `CRITICAL`(이상) 색상 토큰(`globals.css`) 이름 확정
 2. **C (김민석 · 증착 / 지표·경보·서버·DB)**:
    - 경보 판정 기준: `LCL/UCL` 이탈 = `WARNING`, `LSL/USL` 이탈 = `CRITICAL` 확정 여부

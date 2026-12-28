@@ -61,7 +61,7 @@
 
 ## 10. 화면 규칙 & B(김희수님) PR #1 답변
 - **연결 확인:** 포토 → 식각 `cd`(nm) · `overlay`(nm) 이름·단위 일치 OK
-- **화면 구조 제안:** 1차는 `/dashboard` 위 **공정 필터(`전체 | PHOTO | ETCH | DEP | EDS`)** 추가 *(여유 시 `/dashboard/process/[code]` 확장)*
+- **화면 구조:** 공정 필터 대신 **공정별 페이지**를 만든다. 주소는 `/dashboard/processes/[code]`(`photo`, `etch`, `dep`, `eds`)이고 메뉴(`Sidebar.tsx`)에서 연다. 기존 `/dashboard`는 전체 현황으로 유지한다.
 - **상태 색 토큰 (`globals.css` 재사용):**
   - `NORMAL` → `brand` (`#2ec4a9`)
   - `WARNING` → `warn` (`#ffa42e`)
