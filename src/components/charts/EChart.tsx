@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { BarChart, GaugeChart, LineChart } from "echarts/charts";
-import { GridComponent, LegendComponent, MarkLineComponent, TooltipComponent } from "echarts/components";
+import { BarChart, GaugeChart, HeatmapChart, LineChart } from "echarts/charts";
+import { GridComponent, LegendComponent, MarkLineComponent, TooltipComponent, VisualMapComponent } from "echarts/components";
 import * as echarts from "echarts/core";
 import { LabelLayout } from "echarts/features";
 import { CanvasRenderer } from "echarts/renderers";
@@ -10,8 +10,8 @@ import type { EChartsOption } from "echarts";
 
 // 쓰는 차트만 등록해서 내려받는 용량을 줄인다
 echarts.use([
-  BarChart, GaugeChart, LineChart, GridComponent, LegendComponent,
-  MarkLineComponent, TooltipComponent, LabelLayout, CanvasRenderer,
+  BarChart, GaugeChart, HeatmapChart, LineChart, GridComponent, LegendComponent,
+  MarkLineComponent, TooltipComponent, VisualMapComponent, LabelLayout, CanvasRenderer,
 ]);
 
 /** 모든 차트가 함께 쓰는 틀. 만들기, 크기 맞추기, 치우기를 여기서만 한다. */
