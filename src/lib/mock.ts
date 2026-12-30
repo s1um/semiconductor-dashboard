@@ -146,7 +146,7 @@ export const PROCESS_PARAMETER_SPECS: readonly ProcessParameterSpec[] = [
   { process: "ETCH", stepNo: 5, lineId: 2, equipmentId: "ETCH-02", parameter: "etch_rate", label: "식각 속도", unit: "nm/min", base: 420, noise: 10, digits: 1, lcl: 360, ucl: 480, lsl: 300, usl: 550 },
   { process: "ETCH", stepNo: 5, lineId: 2, equipmentId: "ETCH-02", parameter: "selectivity", label: "선택비", unit: ":1", base: 18, noise: 0.5, digits: 1, lcl: 12, ucl: null, lsl: 10, usl: null },
 
-  // DEP (C 김민석 문서 SiO2 PECVD 기준표 반영)
+  // DEP (C 김민석 문서 SiO2 PECVD 기준표 + feat/process-limits void_count 반영)
   { process: "DEP", stepNo: 6, lineId: 3, equipmentId: "DEP-01", parameter: "temperature", label: "온도", unit: "℃", base: 350, noise: 0.8, digits: 1, lcl: 345, ucl: 355, lsl: 340, usl: 360 },
   { process: "DEP", stepNo: 6, lineId: 3, equipmentId: "DEP-01", parameter: "pressure", label: "압력", unit: "mTorr", base: 1000, noise: 10, digits: 0, lcl: 950, ucl: 1050, lsl: 900, usl: 1100 },
   { process: "DEP", stepNo: 6, lineId: 3, equipmentId: "DEP-01", parameter: "sih4_n2_flow", label: "SiH4/N2 유량", unit: "sccm", base: 425, noise: 4, digits: 1, lcl: 405, ucl: 445, lsl: 385, usl: 465 },
@@ -154,12 +154,22 @@ export const PROCESS_PARAMETER_SPECS: readonly ProcessParameterSpec[] = [
   { process: "DEP", stepNo: 6, lineId: 3, equipmentId: "DEP-01", parameter: "rf_power", label: "RF 전력", unit: "W", base: 20, noise: 0.25, digits: 2, lcl: 19, ucl: 21, lsl: 18, usl: 22 },
   { process: "DEP", stepNo: 7, lineId: 3, equipmentId: "DEP-01", parameter: "thickness", label: "평균 막 두께", unit: "nm", base: 100, noise: 0.6, digits: 1, lcl: 97, ucl: 103, lsl: 95, usl: 105 },
   { process: "DEP", stepNo: 7, lineId: 3, equipmentId: "DEP-01", parameter: "non_uniformity", label: "두께 불균일도", unit: "%", base: 1.8, noise: 0.2, digits: 2, lcl: null, ucl: 3, lsl: null, usl: 5 },
+  { process: "DEP", stepNo: 7, lineId: 3, equipmentId: "DEP-01", parameter: "void_count", label: "증착 빈틈(Void) 불량", unit: "건", base: 0, noise: 0, digits: 0, lcl: null, ucl: 0, lsl: null, usl: 0 },
+
+  // IMP (5차시 이온주입 · C feat/process-limits 기준 반영, 목표값 대비 편차 %)
+  { process: "IMP", stepNo: 8, lineId: 3, equipmentId: "IMP-01", parameter: "dose_error", label: "이온주입량 편차", unit: "%", base: 0, noise: 0.8, digits: 1, lcl: -3, ucl: 3, lsl: -5, usl: 5 },
+  { process: "IMP", stepNo: 8, lineId: 3, equipmentId: "IMP-01", parameter: "depth_error", label: "이온주입 깊이 편차", unit: "%", base: 0, noise: 1.2, digits: 1, lcl: -5, ucl: 5, lsl: -10, usl: 10 },
+
+  // METAL (6차시 금속 배선 · C feat/process-limits 기준 반영, 0건 초과 시 CRITICAL)
+  { process: "METAL", stepNo: 9, lineId: 3, equipmentId: "METAL-01", parameter: "open_count", label: "배선 끊김(Open) 불량", unit: "건", base: 0, noise: 0, digits: 0, lcl: null, ucl: 0, lsl: null, usl: 0 },
+  { process: "METAL", stepNo: 9, lineId: 3, equipmentId: "METAL-01", parameter: "short_count", label: "배선 붙음(Short) 불량", unit: "건", base: 0, noise: 0, digits: 0, lcl: null, ucl: 0, lsl: null, usl: 0 },
+  { process: "METAL", stepNo: 9, lineId: 3, equipmentId: "METAL-01", parameter: "void_count", label: "배선 빈틈(Void) 불량", unit: "건", base: 0, noise: 0, digits: 0, lcl: null, ucl: 0, lsl: null, usl: 0 },
 
   // EDS (D 김민주 문서 기준 · 한쪽 한계 null 반영)
-  { process: "EDS", stepNo: 8, lineId: 4, equipmentId: "INSP-01", parameter: "contact_resistance", label: "접촉 저항", unit: "Ω", base: 0.9, noise: 0.08, digits: 2, lcl: null, ucl: 1.6, lsl: null, usl: 2.0 },
-  { process: "EDS", stepNo: 8, lineId: 4, equipmentId: "INSP-01", parameter: "touchdown_count", label: "세정 후 접촉 횟수", unit: "회", base: 40, noise: 0, digits: 0, lcl: null, ucl: 80, lsl: null, usl: 100 },
-  { process: "EDS", stepNo: 8, lineId: 4, equipmentId: "INSP-01", parameter: "test_temp", label: "검사 온도", unit: "℃", base: 25, noise: 0.5, digits: 1, lcl: 22, ucl: 28, lsl: 20, usl: 30 },
-  { process: "EDS", stepNo: 8, lineId: 4, equipmentId: "INSP-01", parameter: "yield", label: "수율", unit: "%", base: 96.8, noise: 0.25, digits: 1, lcl: 95, ucl: null, lsl: 93, usl: null },
+  { process: "EDS", stepNo: 10, lineId: 4, equipmentId: "INSP-01", parameter: "contact_resistance", label: "접촉 저항", unit: "Ω", base: 0.9, noise: 0.08, digits: 2, lcl: null, ucl: 1.6, lsl: null, usl: 2.0 },
+  { process: "EDS", stepNo: 10, lineId: 4, equipmentId: "INSP-01", parameter: "touchdown_count", label: "세정 후 접촉 횟수", unit: "회", base: 40, noise: 0, digits: 0, lcl: null, ucl: 80, lsl: null, usl: 100 },
+  { process: "EDS", stepNo: 10, lineId: 4, equipmentId: "INSP-01", parameter: "test_temp", label: "검사 온도", unit: "℃", base: 25, noise: 0.5, digits: 1, lcl: 22, ucl: 28, lsl: 20, usl: 30 },
+  { process: "EDS", stepNo: 10, lineId: 4, equipmentId: "INSP-01", parameter: "yield", label: "수율", unit: "%", base: 96.8, noise: 0.25, digits: 1, lcl: 95, ucl: null, lsl: 93, usl: null },
 ];
 
 export function createProcessSimulator() {
@@ -177,6 +187,9 @@ export function createProcessSimulator() {
 
     const phase = tick % 90;
     const etchAnomaly = phase >= 15 && phase < 40;
+    const impAnomaly = phase >= 50 && phase < 65;
+    const depVoidAnomaly = phase >= 52 && phase < 58;
+    const metalAnomaly = phase >= 56 && phase < 65;
 
     const readings: ParameterReading[] = PROCESS_PARAMETER_SPECS.map((spec, idx) => {
       let target = spec.base;
@@ -186,7 +199,19 @@ export function createProcessSimulator() {
         if (spec.parameter === "pressure") target = 108;
         if (spec.parameter === "temp") target = 54;
       }
-      if (spec.process === "EDS" && spec.parameter === "touchdown_count") {
+      if (spec.process === "IMP" && impAnomaly) {
+        if (spec.parameter === "dose_error") target = 6.2;
+        if (spec.parameter === "depth_error") target = 7.2;
+      }
+
+      if (spec.unit === "건") {
+        let count = 0;
+        if (spec.process === "DEP" && spec.parameter === "void_count" && depVoidAnomaly) count = 1;
+        if (spec.process === "METAL" && spec.parameter === "open_count" && metalAnomaly) count = 1;
+        if (spec.process === "METAL" && spec.parameter === "short_count" && phase >= 60 && phase < 65) count = 1;
+        if (spec.process === "METAL" && spec.parameter === "void_count" && phase >= 58 && phase < 63) count = 2;
+        current[idx] = count;
+      } else if (spec.process === "EDS" && spec.parameter === "touchdown_count") {
         current[idx] = ((tick - 1) % 90) + 1;
       } else {
         const nextVal = current[idx] + (target - current[idx]) * 0.2 + (Math.random() - 0.5) * spec.noise;
@@ -199,7 +224,9 @@ export function createProcessSimulator() {
             ? Math.max(0, nextVal)
             : spec.parameter === "yield"
               ? clamp(nextVal, 85, 99.9)
-              : nextVal;
+              : spec.process === "IMP"
+                ? Math.max(-100, nextVal)
+                : nextVal;
       }
 
       const value = roundTo(current[idx], spec.digits);

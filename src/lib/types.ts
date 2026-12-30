@@ -37,10 +37,11 @@ export type MetricsSource = {
   processAlarms?: AlarmEventV2[]; // 공정별 주의/이상 알람 (최신순)
 };
 
-// ── PR #5 확정 공통 공정 데이터 규격 (담당 B · 김희수) ──
+// ── PR #5 확정 + 5차시(공정 5·6) 확장 공통 공정 데이터 규격 (담당 B · 김희수) ──
 
-export type ProcessCode = "PHOTO" | "ETCH" | "DEP" | "EDS";
-export type ProcessSlug = "photo" | "etch" | "dep" | "eds";
+/** PHOTO(포토), ETCH(식각), DEP(증착), IMP(이온주입), METAL(금속 배선), EDS(검사·수율) */
+export type ProcessCode = "PHOTO" | "ETCH" | "DEP" | "IMP" | "METAL" | "EDS";
+export type ProcessSlug = "photo" | "etch" | "dep" | "imp" | "metal" | "eds";
 export type MetricStatus = "NORMAL" | "WARNING" | "CRITICAL"; // 정상 / 주의 / 이상
 
 export type MetricLimits = {
