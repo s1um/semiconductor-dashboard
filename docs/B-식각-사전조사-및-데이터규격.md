@@ -79,19 +79,3 @@ export type AlarmEventV2 = {
 > **한쪽 한계만 있는 지표**: 없는 한계는 생략하지 않고 `null`로 보내며, 등급을 판정할 때 건너뛴다. 예: 수율은 `ucl`·`usl`이 `null`, 불균일도와 접촉 저항은 `lcl`·`lsl`이 `null`.
 
 > 기존 `LineMetric`, `Metrics`, `AlarmEvent`는 1차 마이그레이션 완료 전까지 **그대로 유지**하거나 optional 필드로 추가해 `DashboardClient`·`LineDetailClient`·차트가 깨지지 않게 한다.
-
----
-
-## 3. 팀원에게 먼저 맞춰볼 것 (구현 전 체크)
-
-1. **A (심재윤 · 포토 / 화면)**:
-   - 화면 구조: 공정별 페이지 `/dashboard/processes/[code]`(`photo`, `etch`, `dep`, `eds`)로 만든다. `code`는 `ProcessCode`를 소문자로 쓴 값이다.
-   - `WARNING`(주의) vs `CRITICAL`(이상) 색상 토큰(`globals.css`) 이름 확정
-2. **C (김민석 · 증착 / 지표·경보·서버·DB)**:
-   - 경보 판정 기준: `LCL/UCL` 이탈 = `WARNING`, `LSL/USL` 이탈 = `CRITICAL` 확정 여부
-   - **`src/app/actions/alarm.ts`의 `saveAlarm()`** 허용 `type` 목록 및 `prisma/schema.prisma` 확장 여부 (`process`, `equipmentId`, `parameter`, `level` 등)
-   - `src/lib/constants.ts`에 공정별 정상 범위/임계값 표를 한곳에 둘지 여부
-3. **D (김민주 · EDS·수율 / 통합·배포)**:
-   - PR 머지 전 `data-server` 재배포 타이밍 및 `ALLOWED_ORIGINS` 확인
-
-합의가 끝나면 B(김희수)가 `src/lib/types.ts` → `data-server/simulator.js` → `src/lib/mock.ts` → `src/hooks/useMetrics.ts` 순서로 구현하고 `npm run lint` / `npm run build` 검증 후 PR 올립니다.

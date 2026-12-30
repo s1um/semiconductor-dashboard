@@ -3,7 +3,12 @@ import { createServer } from "node:http";
 import cors from "cors";
 import express from "express";
 import { Server } from "socket.io";
-import { createAlarmDetector, createSimulator } from "./simulator.js";
+import {
+  createAlarmDetector,
+  createProcessAlarmDetector,
+  createProcessSimulator,
+  createSimulator,
+} from "./simulator.js";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 
@@ -36,12 +41,19 @@ const io = new Server(server, {
 
 const next = createSimulator();
 const detect = createAlarmDetector();
+const nextProcess = createProcessSimulator();
+const detectProcess = createProcessAlarmDetector();
 let latest = next();
+let latestProcess = nextProcess();
 
 app.get("/", (_req, res) => res.json({ ok: true, clients: io.engine.clientsCount }));
 app.get("/metrics", (_req, res) => res.json(latest)); // CORS 시연용 주소
+app.get("/process-metrics", (_req, res) => res.json(latestProcess)); // PR #5 확정 규격 조회용
 
-io.on("connection", (socket) => socket.emit("metrics", latest));
+io.on("connection", (socket) => {
+  socket.emit("metrics", latest);
+  socket.emit("process-metrics", latestProcess);
+});
 
 setInterval(() => {
   latest = next();
@@ -49,6 +61,13 @@ setInterval(() => {
   for (const alarm of detect(latest)) {
     io.emit("alarm", alarm);
     console.log(`[알람] ${alarm.message} ${alarm.value}℃`);
+  }
+
+  latestProcess = nextProcess();
+  io.emit("process-metrics", latestProcess);
+  for (const alarm of detectProcess(latestProcess)) {
+    io.emit("process-alarm", alarm);
+    console.log(`[공정알람:${alarm.level}] ${alarm.message}`);
   }
 }, 1000);
 
